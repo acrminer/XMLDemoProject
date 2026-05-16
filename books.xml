@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- The xml-stylesheet processing instruction tells a browser to
+     apply books.xsl when this file is opened directly.
+     MDN: https://developer.mozilla.org/en-US/docs/Web/XML/XML_introduction -->
+<?xml-stylesheet type="text/xsl" href="books.xsl"?>
+
+<!-- xsi:noNamespaceSchemaLocation hints at the schema a validator
+     should use for this document.
+     MDN: https://developer.mozilla.org/en-US/docs/Web/XML/XML_introduction -->
+<library name="The XML Bookshelf" updated="2026-05-15"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="books.xsd">
+
+<!-- CDATA sections preserve their contents verbatim, so summaries
+     can contain quotes, ampersands, and angle brackets without
+     escaping. See MDN's CDATASection page for the DOM-side view.
+     MDN: https://developer.mozilla.org/en-US/docs/Web/API/CDATASection -->
+
+  <book id="1" shelf="1" position="1">
+    <title>XML in a Nutshell</title>
+    <author birthYear="1965" nationality="American">Elliotte Rusty Harold</author>
+    <publication year="2004" publisher="O'Reilly" pages="712"/>
+    <isbn type="ISBN-13">978-0-596-00764-5</isbn>
+    <tags>
+      <tag>xml</tag>
+      <tag>syntax</tag>
+      <tag>reference</tag>
+    </tags>
+    <summary><![CDATA[
+      A comprehensive desktop reference covering XML 1.0 and 1.1 syntax,
+      DTDs, namespaces, XPath, XSLT, and the major parsing APIs (SAX
+      and DOM). Co-written with W. Scott Means and aimed at developers
+      who want one book that answers "how do I do X in XML?"
+    ]]></summary>
+    <rating stars="5">Classic reference.</rating>
+  </book>
+
+  <book id="2" shelf="1" position="2">
+    <title>XSLT 2.0 and XPath 2.0 Programmer's Reference</title>
+    <author birthYear="1951" nationality="British">Michael Kay</author>
+    <publication year="2008" publisher="Wrox" pages="1368"/>
+    <isbn type="ISBN-13">978-0-470-19274-0</isbn>
+    <tags>
+      <tag>xslt</tag>
+      <tag>transformation</tag>
+      <tag>reference</tag>
+    </tags>
+    <summary><![CDATA[
+      Written by the editor of the XSLT 2.0 W3C specification and the
+      author of the Saxon XSLT processor. Covers every element and
+      function in XSLT 2.0 along with the type system shared with
+      XPath 2.0. The definitive book on the subject.
+    ]]></summary>
+    <rating stars="5">The reference.</rating>
+  </book>
+
+  <book id="3" shelf="1" position="3">
+    <title>XPath and XPointer</title>
+    <author birthYear="1955" nationality="American">John E. Simpson</author>
+    <publication year="2002" publisher="O'Reilly" pages="224"/>
+    <isbn type="ISBN-13">978-0-596-00291-3</isbn>
+    <tags>
+      <tag>xpath</tag>
+      <tag>xpointer</tag>
+      <tag>queries</tag>
+    </tags>
+    <summary><![CDATA[
+      A focused introduction to XPath 1.0 expressions: location paths,
+      axes, predicates, and the standard function library. Also covers
+      XPointer, the companion standard for addressing fragments of an
+      XML document by ID, position, or range.
+    ]]></summary>
+    <rating stars="4">Short and to the point.</rating>
+  </book>
+
+  <book id="4" shelf="1" position="4">
+    <title>Definitive XML Schema</title>
+    <author birthYear="1969" nationality="American">Priscilla Walmsley</author>
+    <publication year="2001" publisher="Prentice Hall PTR" pages="542"/>
+    <isbn type="ISBN-13">978-0-13-065567-7</isbn>
+    <tags>
+      <tag>xsd</tag>
+      <tag>schema</tag>
+      <tag>validation</tag>
+    </tags>
+    <summary><![CDATA[
+      A complete guide to XML Schema 1.0: simple and complex types,
+      derivation by extension and restriction, substitution groups,
+      identity constraints, and practical patterns for designing
+      maintainable schemas.
+    ]]></summary>
+    <rating stars="5">The standard XSD text.</rating>
+  </book>
+
+  <book id="5" shelf="2" position="1">
+    <title>SVG Essentials</title>
+    <author birthYear="1954" nationality="American">J. David Eisenberg</author>
+    <publication year="2002" publisher="O'Reilly" pages="364"/>
+    <isbn type="ISBN-13">978-0-596-00223-4</isbn>
+    <tags>
+      <tag>svg</tag>
+      <tag>graphics</tag>
+      <tag>vector</tag>
+    </tags>
+    <summary><![CDATA[
+      An introduction to Scalable Vector Graphics: shapes, paths,
+      transforms, text, gradients, filters, and animation. Covers
+      SVG as a standalone XML format and explains how it composes
+      with other XML vocabularies.
+    ]]></summary>
+    <rating stars="4">Excellent introduction.</rating>
+  </book>
+
+  <book id="6" shelf="2" position="2">
+    <title>HTML and CSS: Design and Build Websites</title>
+    <author birthYear="1971" nationality="British">Jon Duckett</author>
+    <publication year="2011" publisher="Wiley" pages="512"/>
+    <isbn type="ISBN-13">978-1-118-00818-8</isbn>
+    <tags>
+      <tag>html</tag>
+      <tag>css</tag>
+      <tag>beginners</tag>
+    </tags>
+    <summary><![CDATA[
+      A visually-led introduction to HTML and CSS for beginners,
+      structured like a coffee-table book. Each topic is presented
+      across a two-page spread with annotated code samples and
+      color-coded tags, making it a favorite gift for new developers.
+    ]]></summary>
+    <rating stars="4">Best beginner book.</rating>
+  </book>
+
+  <book id="7" shelf="2" position="3">
+    <title>JavaScript: The Definitive Guide</title>
+    <author birthYear="1968" nationality="American">David Flanagan</author>
+    <publication year="2020" publisher="O'Reilly" pages="706"/>
+    <isbn type="ISBN-13">978-1-491-95202-3</isbn>
+    <tags>
+      <tag>javascript</tag>
+      <tag>es2020</tag>
+      <tag>reference</tag>
+    </tags>
+    <summary><![CDATA[
+      A thorough reference to the JavaScript language and its core
+      APIs, updated for ES2020. Covers types, scope, classes, modules,
+      async/await, regular expressions, the DOM, and Node.js. Long
+      known to readers as "the Rhino book."
+    ]]></summary>
+    <rating stars="5">The Rhino book.</rating>
+  </book>
+
+  <book id="8" shelf="2" position="4">
+    <title>CSS: The Definitive Guide</title>
+    <author birthYear="1970" nationality="American">Eric A. Meyer</author>
+    <publication year="2006" publisher="O'Reilly" pages="536"/>
+    <isbn type="ISBN-13">978-0-596-52733-4</isbn>
+    <tags>
+      <tag>css</tag>
+      <tag>layout</tag>
+      <tag>selectors</tag>
+    </tags>
+    <summary><![CDATA[
+      The third edition covers CSS 2.1 in depth: selectors, the
+      cascade, the box model, positioning, floats, tables, and
+      generated content. The reference text that established the
+      idiom of CSS-driven page layout.
+    ]]></summary>
+    <rating stars="5">Indispensable.</rating>
+  </book>
+
+</library>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- XML Schema (XSD) is a W3C standard.
+     W3C XSD primer:    https://www.w3.org/TR/xmlschema-0/
+     W3C structures:    https://www.w3.org/TR/xmlschema-1/
+     W3C datatypes:     https://www.w3.org/TR/xmlschema-2/ -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <!-- Root element: a library holds one or more books. -->
+  <xs:element name="library">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="book" type="bookType" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="name"    type="xs:string" use="required"/>
+      <xs:attribute name="updated" type="xs:date"   use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- A book has a fixed structure of child elements and three required
+       integer attributes. -->
+  <xs:complexType name="bookType">
+    <xs:sequence>
+      <xs:element name="title"       type="xs:string"/>
+      <xs:element name="author"      type="authorType"/>
+      <xs:element name="publication" type="publicationType"/>
+      <xs:element name="isbn"        type="isbnType"/>
+      <xs:element name="tags"        type="tagsType"/>
+      <xs:element name="summary"     type="xs:string"/>
+      <xs:element name="rating"      type="ratingType"/>
+    </xs:sequence>
+    <xs:attribute name="id"       type="xs:positiveInteger" use="required"/>
+    <xs:attribute name="shelf"    type="shelfNumber"        use="required"/>
+    <xs:attribute name="position" type="xs:positiveInteger" use="required"/>
+  </xs:complexType>
+
+  <!-- Author: text content plus two attributes describing the person. -->
+  <xs:complexType name="authorType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="birthYear"   type="xs:gYear" use="required"/>
+        <xs:attribute name="nationality" type="xs:string" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- Publication is an empty element with only attributes. -->
+  <xs:complexType name="publicationType">
+    <xs:attribute name="year"      type="xs:gYear"           use="required"/>
+    <xs:attribute name="publisher" type="xs:string"          use="required"/>
+    <xs:attribute name="pages"     type="xs:positiveInteger" use="required"/>
+  </xs:complexType>
+
+  <!-- ISBN: free-form text content, with a restricted type attribute. -->
+  <xs:complexType name="isbnType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="type" use="required">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="ISBN-10"/>
+              <xs:enumeration value="ISBN-13"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:attribute>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- A tag list must contain at least one tag. -->
+  <xs:complexType name="tagsType">
+    <xs:sequence>
+      <xs:element name="tag" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Rating: text content with a stars attribute restricted to 1 to 5. -->
+  <xs:complexType name="ratingType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="stars" use="required">
+          <xs:simpleType>
+            <xs:restriction base="xs:positiveInteger">
+              <xs:minInclusive value="1"/>
+              <xs:maxInclusive value="5"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:attribute>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- The bookshelf has exactly two shelves. -->
+  <xs:simpleType name="shelfNumber">
+    <xs:restriction base="xs:positiveInteger">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>
